@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storyverse Universe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#05070d,#0b1020,#120a25);
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(0,0,0,.4);
+backdrop-filter:blur(12px);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+width:60px;
+height:60px;
+object-fit:contain;
+}
+
+.logo h2{
+font-size:1.8rem;
+background:linear-gradient(90deg,#00e5ff,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav ul a:hover{
+color:#00e5ff;
+}
+
+/* HERO */
+
+.hero{
+min-height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.hero h1{
+font-size:4.5rem;
+background:linear-gradient(90deg,#00e5ff,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+line-height:1.8;
+color:#d0d0d0;
+margin-bottom:30px;
+}
+
+.hero-btn{
+display:inline-block;
+padding:15px 35px;
+background:linear-gradient(90deg,#00e5ff,#7c3aed);
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-weight:600;
+}
+
+/* SECTION */
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin:50px 0;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+padding:40px;
+max-width:1400px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:25px;
+overflow:hidden;
+transition:.4s;
+position:relative;
+opacity:0;
+transform:translateY(50px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:
+0 0 30px rgba(0,229,255,.3),
+0 0 60px rgba(168,85,247,.2);
+}
+
+.badge{
+position:absolute;
+top:15px;
+right:15px;
+background:#ff0055;
+padding:8px 15px;
+border-radius:30px;
+font-size:.8rem;
+font-weight:600;
+}
+
+.card img{
+width:100%;
+aspect-ratio:2/3;
+object-fit:cover;
+display:block;
+}
+
+/* CONTENT */
+
+.content{
+padding:20px;
+}
+
+.tags{
+margin-bottom:12px;
+}
+
+.tag{
+display:inline-block;
+padding:6px 12px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+font-size:.8rem;
+margin-right:8px;
+}
+
+.content h3{
+font-size:1.8rem;
+margin-bottom:10px;
+}
+
+.content p{
+color:#d0d0d0;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 20px;
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+margin-right:10px;
+margin-top:10px;
+transition:.3s;
+}
+
+.story-btn{
+background:linear-gradient(90deg,#00e5ff,#0099ff);
+color:black;
+}
+
+.pdf-btn{
+background:linear-gradient(90deg,#a855f7,#7c3aed);
+color:white;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* ABOUT */
+
+.about{
+padding:100px 10%;
+text-align:center;
+}
+
+.about h2{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.about p{
+max-width:900px;
+margin:auto;
+line-height:2;
+color:#d0d0d0;
+}
+
+/* FOOTER */
+
+footer{
+padding:30px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.1);
+color:#999;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.7rem;
+}
+
+.section-title{
+font-size:2rem;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<div class="logo">
+<img src="logo.png" alt="Logo">
+<h2>STORYVERSE</h2>
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#stories">Stories</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>STORYVERSE UNIVERSE</h1>
+
+<p>
+Every Dream. Every Sacrifice. Every Effort.
+A cinematic universe of emotional stories.
+</p>
+
+<a href="#stories" class="hero-btn">
+Explore Stories
+</a>
+
+</div>
+
+</section>
+
+<h2 class="section-title" id="stories">
+Featured Stories
+</h2>
+
+<div class="cards">
+
+<!-- ONE MORE CHANCE -->
+
+<div class="card">
+
+
+<img src="one more chance.png">
+
+<div class="content">
+
+<div class="tags">
+<span class="tag">Motivation</span>
+</div>
+
+<h3>One More Chance</h3>
+
+<p>
+A story about redemption, hope and one final chance to rewrite destiny.
+</p>
+
+
+<a href="phttps://drive.google.com/file/d/1UjhiACWYVS-YoIDDP7VahW5e2LIwZ1te/view?usp=sharing" class="btn pdf-btn" target="_blank">
+Read PDF
+</a>
+
+</div>
+
+</div>
+
+<!-- EFFORTS 1 -->
+
+<div class="card">
+
+
+<img src="efforts1.png">
+
+<div class="content">
+
+<div class="tags">
+<span class="tag">Life</span>
+<span class="tag">Self Growth</span>
+</div>
+
+<h3>Efforts 1</h3>
+
+<p>
+The emotional journey of Ayaan Sharma through struggle, pressure and dreams.
+</p>
+
+
+<a href="https://drive.google.com/file/d/1LdAxqytUTKYrrRE8kuTuIsr-YO2SDskT/view?usp=sharing"
+target="_blank"
+class="btn pdf-btn">
+Read PDF </a>
+
+</div>
+
+</div>
+
+<!-- FUTURE STORY -->
+
+</div>
+
+<section class="about" id="about">
+
+<h2>About Storyverse Universe</h2>
+
+<p>
+Storyverse Universe is a connected storytelling world where every story has its own characters, emotions, struggles and dreams. From One More Chance to Efforts 1 and future projects, every journey expands the universe.
+</p>
+
+</section>
+
+<footer>
+© 2026 Storyverse Universe • All Rights Reserved
+</footer>
+
+<script>
+
+const cards=document.querySelectorAll('.card');
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+});
+
+cards.forEach(card=>{
+
+observer.observe(card);
+
+});
+
+</script>
+
+</body>
+</html>
